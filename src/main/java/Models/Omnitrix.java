@@ -5,8 +5,8 @@ import Exceptions.OmnitrixJaCarregadoException;
 
 
 public interface  Omnitrix {
-    int descarregarOmnitrix();
-    int carregarOmnitrix() throws OmnitrixJaCarregadoException;
+    void descarregarOmnitrix()throws OmnitrixDescarregadoException;
+    void carregarOmnitrix() throws OmnitrixJaCarregadoException;
     Alien transformar (Alien alienEscolhido)throws OmnitrixDescarregadoException;
     void adicionarAlien(Alien novoAlien);
 }
