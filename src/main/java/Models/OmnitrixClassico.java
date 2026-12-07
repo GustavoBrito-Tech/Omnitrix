@@ -1,7 +1,7 @@
 package Models;
 
-import Exceptions.OmnitrixJaCarregadoException;
 import Exceptions.OmnitrixDescarregadoException;
+import Exceptions.OmnitrixJaCarregadoException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,14 +9,20 @@ import java.util.List;
 public class OmnitrixClassico implements Omnitrix {
     private int carga;
     private List<Alien> aliens;
+    private Alien alienAtivo;
 
     public OmnitrixClassico(int carga, List<Alien> aliens) {
         this.carga = carga;
         this.aliens = (aliens != null) ? aliens : new ArrayList<>();
+        this.alienAtivo = null;
     }
 
     public int getCarga() {
         return carga;
+    }
+
+    public void setCarga(int carga) {
+        this.carga = carga;
     }
 
     public List<Alien> getAliens() {
@@ -27,8 +33,12 @@ public class OmnitrixClassico implements Omnitrix {
         this.aliens = (aliens != null) ? aliens : new ArrayList<>();
     }
 
-    public void setCarga(int carga) {
-        this.carga = carga;
+    public Alien getAlienAtivo() {
+        return alienAtivo;
+    }
+
+    public void setAlienAtivo(Alien alienAtivo) {
+        this.alienAtivo = alienAtivo;
     }
 
     @Override
@@ -37,6 +47,7 @@ public class OmnitrixClassico implements Omnitrix {
             throw new OmnitrixDescarregadoException("O Omnitrix já está descarregado (0%).");
         }
         this.carga = 0;
+        this.alienAtivo = null;
     }
 
     @Override
@@ -50,18 +61,23 @@ public class OmnitrixClassico implements Omnitrix {
     @Override
     public Alien transformar(Alien alienEscolhido) throws OmnitrixDescarregadoException {
         if (this.carga <= 0) {
-            throw new OmnitrixDescarregadoException("O Omnitrix está descarregado e não pode transformar.");
+            throw new OmnitrixDescarregadoException("O Omnitrix está descarregado e não pode realizar transformações.");
         }
-        return alienEscolhido;
+        if (alienEscolhido == null) {
+            return null;
+        }
+        if (!this.aliens.contains(alienEscolhido)) {
+            this.aliens.add(alienEscolhido);
+        }
+        this.alienAtivo = alienEscolhido;
+        this.carga = Math.max(0, this.carga - 25);
+        return this.alienAtivo;
     }
-
 
     @Override
     public void adicionarAlien(Alien novoAlien) {
-        if (novoAlien != null) {
+        if (novoAlien != null && !this.aliens.contains(novoAlien)) {
             this.aliens.add(novoAlien);
         }
     }
-
-
 }
