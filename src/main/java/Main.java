@@ -28,7 +28,7 @@ public class Main {
             List<Alien> carregados = persistencia.carregarAliens(caminhoArquivo);
 
             OmnitrixClassico omnitrix = new OmnitrixClassico(100, carregados);
-            Portador ben = new Portador("Ben Tennyson", 10, omnitrix);
+            Portador novoPortador = new Portador("Daniel Vieira Tennyson", 10, omnitrix);
 
             System.out.println("=== ALIENS ATIVOS ===");
             for (Alien a : carregados) {
@@ -36,11 +36,11 @@ public class Main {
             }
 
             // Atualiza o arquivo JS com a lista atual
-            exportarParaWeb(caminhoJs, ben, omnitrix, carregados);
+            exportarParaWeb(caminhoJs, novoPortador, omnitrix, carregados);
             System.out.println("Arquivo .txt e painel web sincronizados!");
 
             if (!carregados.isEmpty()) {
-                Alien transformado = ben.transformarEm(carregados.get(0));
+                Alien transformado = novoPortador.transformarEm(carregados.get(0));
                 System.out.println("Teste no console -> Transformado em: " + transformado.getApelido()
                         + " | Carga restante: " + omnitrix.getCarga() + "%");
             }
