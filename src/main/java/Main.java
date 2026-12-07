@@ -1,5 +1,4 @@
 import Exceptions.OmnitrixDescarregadoException;
-import Exceptions.OmnitrixJaCarregadoException;
 import Models.Alien;
 import Models.AlienSupremo;
 import Models.OmnitrixClassico;
@@ -19,13 +18,41 @@ public class Main {
         String caminhoJs = "web/dados-aliens.js";
 
         PersistenciaAlien persistencia = new PersistenciaAlien();
-        OmnitrixClassico omnitrix = new OmnitrixClassico(100, new ArrayList<>());
-        Portador ben = new Portador("Daniel Vieira Tennyson", 18, omnitrix);
+        List<Alien> aliensDaMain = criarAliensDaMain();
 
-        Alien chama = new Alien("Chama", "Pyronita", 100, 85, "Bola de fogo", "Controle térmico");
-        Alien xlr8 = new Alien("XLR8", "Kinecelerano", 80, 75, "Investida sônica", "Supervelocidade");
-        Alien diamante = new Alien("Diamante", "Petrosapien", 120, 90, "Lançar estacas de Diamante", "Resistência e lâminas de diamante");
-        AlienSupremo enormossauroSupremo = new AlienSupremo(
+        try {
+            // Salva exatamente a lista atual da Main no arquivo .txt
+            persistencia.salvarAliens(caminhoArquivo, aliensDaMain);
+
+            // Lê do arquivo .txt para provar que a persistência está funcionando
+            List<Alien> carregados = persistencia.carregarAliens(caminhoArquivo);
+
+            OmnitrixClassico omnitrix = new OmnitrixClassico(100, carregados);
+            Portador ben = new Portador("Ben Tennyson", 10, omnitrix);
+
+            System.out.println("=== ALIENS ATIVOS ===");
+            for (Alien a : carregados) {
+                System.out.println(a);
+            }
+
+            // Atualiza o arquivo JS com a lista atual
+            exportarParaWeb(caminhoJs, ben, omnitrix, carregados);
+            System.out.println("Arquivo .txt e painel web sincronizados!");
+
+            if (!carregados.isEmpty()) {
+                Alien transformado = ben.transformarEm(carregados.get(0));
+                System.out.println("Teste no console -> Transformado em: " + transformado.getApelido()
+                        + " | Carga restante: " + omnitrix.getCarga() + "%");
+            }
+        } catch (OmnitrixDescarregadoException | IOException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+    }
+
+    private static List<Alien> criarAliensDaMain() {
+        List<Alien> lista = new ArrayList<>();
+
+        lista.add(new AlienSupremo(
                 "Enormossauro Supremo",
                 "Vaxasauriano",
                 180,
@@ -34,38 +61,52 @@ public class Main {
                 "Tamanho colossal e superforça",
                 "Mãos-canhão que disparam projéteis explosivos de carapaça",
                 65
-        );
+        ));
+        lista.add(new Alien("Chama", "Pyronita", 100, 85, "Bola de fogo", "Controle térmico"));
+        lista.add(new Alien("XLR8", "Kinecelerano", 80, 75, "Investida sônica", "Supervelocidade"));
+        lista.add(new Alien("Diamante", "Petrosapien", 120, 90, "Lançar estacas de Diamante", "Resistência e lâminas de diamante"));
+        lista.add(new Alien(
+                "Bala de Canhão",
+                "Pelarota Arburiano",
+                130,
+                95,
+                "Rolamento em esfera blindada",
+                "Carapaça altamente resistente a impactos e energia"
+        ));
 
-        omnitrix.adicionarAlien(enormossauroSupremo);
-        omnitrix.adicionarAlien(chama);
-        omnitrix.adicionarAlien(xlr8);
-        omnitrix.adicionarAlien(diamante);
 
-        try {
-            persistencia.salvarAliens(caminhoArquivo, omnitrix.getAliens());
-            List<Alien> carregados = persistencia.carregarAliens(caminhoArquivo);
-            System.out.println("Aliens carregados do arquivo:");
-            for (Alien a : carregados) {
-                System.out.println(a);
-            }
+//         lista.add(new Alien(
+//                 "Quatro Braços",
+//                 "Tetramand",
+//                 150,
+//                 115,
+//                 "Onda de choque com os quatro braços",
+//                 "Superforça e agilidade física"
+//         ));
+//
+//
+//         lista.add(new AlienSupremo(
+//                 "Fogo Fatuo Supremo",
+//                 "Methanosiano",
+//                 145,
+//                 110,
+//                 "Explosão de chamas de gel",
+//                 "Controle de fogo, regeneração e manipulação de plantas",
+//                 "Bombas de gel explosivo com alta potência destrutiva",
+//                 55
+//         ));
 
-            Alien transformado = ben.transformarEm(chama);
-            System.out.println("Transformado em: " + transformado.getApelido() + " | Carga: " + omnitrix.getCarga() + "%");
-
-            exportarParaWeb(caminhoJs, ben, omnitrix, carregados);
-            System.out.println("Arquivo web gerado em: " + caminhoJs);
-
-            ben.carregar();
-            ben.carregar();
-        } catch (OmnitrixJaCarregadoException | OmnitrixDescarregadoException | IOException e) {
-            System.out.println("Evento/Erro: " + e.getMessage());
-        }
+        return lista;
     }
 
     private static void exportarParaWeb(String caminhoJs, Portador portador, OmnitrixClassico omnitrix, List<Alien> aliens) throws IOException {
         File arquivo = new File(caminhoJs);
-        if (arquivo.getParentFile() != null) {
-            arquivo.getParentFile().mkdirs();
+        File pastaPai = arquivo.getParentFile();
+        if (pastaPai != null && !pastaPai.exists()) {
+            boolean criouPasta = pastaPai.mkdirs();
+            if (!criouPasta && !pastaPai.exists()) {
+                throw new IOException("Não foi possível criar a pasta: " + pastaPai.getPath());
+            }
         }
 
         StringBuilder json = new StringBuilder();

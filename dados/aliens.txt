@@ -2,3 +2,4 @@ SUPREMO###Enormossauro Supremo###Vaxasauriano###180###130###Lançadores de míss
 COMUM###Chama###Pyronita###100###85###Bola de fogo###Controle térmico
 COMUM###XLR8###Kinecelerano###80###75###Investida sônica###Supervelocidade
 COMUM###Diamante###Petrosapien###120###90###Lançar estacas de Diamante###Resistência e lâminas de diamante
+COMUM###Bala de Canhão###Pelarota Arburiano###130###95###Rolamento em esfera blindada###Carapaça altamente resistente a impactos e energia
