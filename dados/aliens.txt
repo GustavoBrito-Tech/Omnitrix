@@ -1,5 +1,11 @@
-SUPREMO###Enormossauro Supremo###Vaxasauriano###180###130###Lançadores de mísseis de fragmentação óssea###Tamanho colossal e superforça###Mãos-canhão que disparam projéteis explosivos de carapaça###65
-COMUM###Chama###Pyronita###100###85###Bola de fogo###Controle térmico
-COMUM###XLR8###Kinecelerano###80###75###Investida sônica###Supervelocidade
-COMUM###Diamante###Petrosapien###120###90###Lançar estacas de Diamante###Resistência e lâminas de diamante
-COMUM###Bala de Canhão###Pelarota Arburiano###130###95###Rolamento em esfera blindada###Carapaça altamente resistente a impactos e energia
+NORMAL###Chama###Pyronita###100###80###Bola de fogo###Controle térmico e voo por chamas
+NORMAL###Besta###Vulpimancer###110###85###Garra e investida###Sentidos aguçados e rastreamento
+NORMAL###Diamante###Petrosapien###140###90###Lâmina e estilhaços de cristal###Corpo de cristal resistente e regeneração
+NORMAL###XLR8###Kineceleran###90###70###Golpe em alta velocidade###Supervelocidade e reflexos rápidos
+NORMAL###Massa Cinzenta###Galvaniano###60###30###Dispositivos improvisados###Intelecto avançado e engenharia
+NORMAL###Quatro Braços###Tetramand###150###100###Onda de choque com os braços###Superforça e saltos potentes
+NORMAL###Aquático###Piscciss Volann###105###80###Mordida e golpe com cauda###Respiração aquática e natação rápida
+NORMAL###Ultra T###Mecamorfo Galvânico###95###65###Raio de energia tecnológico###Fusão e controle de máquinas
+NORMAL###Fantasmático###Ectonurita###85###75###Posse e rajada espectral###Invisibilidade e intangibilidade
+NORMAL###Insectóide###Lepidopterran###90###75###Jato de gosma###Voo e resistência aérea
+SUPREMO###Enormossauro Supremo###Dinossauro espacial###100###100###rabada com clava###soltar mísseis pelos punhos###rajada de mísseis###124
