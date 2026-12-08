@@ -13,27 +13,29 @@ public class AlienSupremo extends Alien {
             String habilidade,
             String habilidadeSuprema,
             int bonusForcaSuprema
-    ) {
+    )
+    {
         super(apelido, raca, pontosDeVida, pontosDeForca, ataque, habilidade);
         this.habilidadeSuprema = habilidadeSuprema;
         this.bonusForcaSuprema = bonusForcaSuprema;
     }
 
+
     public String getHabilidadeSuprema() {
         return habilidadeSuprema;
     }
-
     public void setHabilidadeSuprema(String habilidadeSuprema) {
         this.habilidadeSuprema = habilidadeSuprema;
     }
 
+
     public int getBonusForcaSuprema() {
         return bonusForcaSuprema;
     }
-
     public void setBonusForcaSuprema(int bonusForcaSuprema) {
         this.bonusForcaSuprema = bonusForcaSuprema;
     }
+
 
     public int getForcaTotal() {
         return getPontosDeForca() + bonusForcaSuprema;

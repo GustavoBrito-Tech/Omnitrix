@@ -6,6 +6,7 @@ import Exceptions.OmnitrixJaCarregadoException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class OmnitrixClassico implements Omnitrix {
     private int carga;
     private List<Alien> aliens;
