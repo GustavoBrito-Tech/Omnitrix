@@ -232,7 +232,9 @@ public class Main {
                             }
 
                             listaAliens.add(novoAlien);
+
                             salvarAliensNoArquivo(listaAliens, "dados/aliens.txt");
+
                             JOptionPane.showMessageDialog(null, tipoEscolhido + " cadastrado e salvo!");
                         } catch (NumberFormatException e) {
                             JOptionPane.showMessageDialog(
