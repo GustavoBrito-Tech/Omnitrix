@@ -69,7 +69,8 @@ public class Main {
             } else if (escolha.startsWith("2")) {
                 if (listaAliens.isEmpty()) {
                     JOptionPane.showMessageDialog(null, "Nenhum alien disponível para transformar.");
-                } else {
+                }
+                else {
                     String[] nomes = new String[listaAliens.size()];
                     for (int i = 0; i < listaAliens.size(); i++) {
                         nomes[i] = listaAliens.get(i).getApelido();
