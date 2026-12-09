@@ -1,5 +1,7 @@
 package Models;
 
+import java.util.Objects;
+
 public class Alien {
     private String apelido;
     private String raca;
@@ -75,4 +77,17 @@ public class Alien {
                 " | ATAQUE: " + ataque +
                 " | HABILIDADE: " + habilidade;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Alien alien = (Alien) o;
+        return Objects.equals(apelido, alien.apelido) && Objects.equals(raca, alien.raca);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(apelido, raca);
+    }
+
 }
